@@ -1,0 +1,23 @@
+version: 1.0.0
+targets:
+- esp32
+- esp32s2
+- esp32s3
+- esp32c3
+- esp32c6
+- esp32p4
+description: Zero-allocation C99 byte-buffer scanner for ISO 32000-1 and ISO 
+  14289-1 (PDF/UA-1) embedded report generation & accessibility header 
+  verification.
+license: MIT
+tags:
+- pdf
+- iso-32000
+- pdf-ua
+- parser
+- validation
+dependencies:
+  idf: '>=4.4'
+url: https://utilvo.com/pdf-tools
+repository: https://github.com/utilvo/pdf-ua-inspector.git
+issues: https://github.com/utilvo/pdf-ua-inspector/issues

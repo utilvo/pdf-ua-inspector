@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "standards": [
+    "ISO 32000-1:2008",
+    "ISO 14289-1:2014 (PDF/UA-1)",
+    "US Section 508 (36 CFR Part 1194)",
+    "Matterhorn Protocol 1.1"
+  ],
+  "checkpoints": [
+    {
+      "id": "01-001",
+      "isoClause": "ISO 14289-1 \u00a77.1",
+      "section508": "Section 508 E205.4",
+      "requirement": "Catalog MarkInfo dictionary contains /Marked true",
+      "testability": "machine"
+    },
+    {
+      "id": "01-002",
+      "isoClause": "ISO 14289-1 \u00a77.1",
+      "section508": "WCAG 2.1 SC 1.3.1",
+      "requirement": "Document Catalog contains /StructTreeRoot logical structure tree",
+      "testability": "machine"
+    },
+    {
+      "id": "06-001",
+      "isoClause": "ISO 14289-1 \u00a77.1",
+      "section508": "Section 508 E205.4",
+      "requirement": "Document Catalog contains XMP /Metadata stream",
+      "testability": "machine"
+    },
+    {
+      "id": "06-002",
+      "isoClause": "ISO 14289-1 \u00a75",
+      "section508": "ISO 14289-1 \u00a75",
+      "requirement": "XMP Metadata declares pdfuaid:part = 1 or 2",
+      "testability": "machine"
+    },
+    {
+      "id": "06-003",
+      "isoClause": "ISO 14289-1 \u00a77.1",
+      "section508": "WCAG 2.1 SC 2.4.2",
+      "requirement": "XMP Metadata stream contains non-empty dc:title element",
+      "testability": "machine"
+    },
+    {
+      "id": "07-001",
+      "isoClause": "ISO 14289-1 \u00a77.1",
+      "section508": "WCAG 2.1 SC 2.4.2",
+      "requirement": "ViewerPreferences dictionary sets /DisplayDocTitle true",
+      "testability": "machine"
+    },
+    {
+      "id": "11-001",
+      "isoClause": "ISO 14289-1 \u00a77.2",
+      "section508": "WCAG 2.1 SC 3.1.1",
+      "requirement": "Document Catalog specifies primary natural language via /Lang BCP-47 tag",
+      "testability": "machine"
+    },
+    {
+      "id": "26-002",
+      "isoClause": "ISO 14289-1 \u00a77.16",
+      "section508": "Section 508 \u00a7502.3",
+      "requirement": "Encryption /P bitmask permits assistive technology text access (bit 10)",
+      "testability": "machine"
+    }
+  ]
+}

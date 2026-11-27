@@ -1,0 +1,40 @@
+publiccodeYmlVersion: "0.4"
+name: pdf-ua-inspector
+url: "https://github.com/utilvo/pdf-ua-inspector"
+landingURL: "https://utilvo.com/pdf-tools"
+softwareVersion: "1.0.0"
+releaseDate: "2026-11-27"
+platforms:
+  - web
+  - linux
+  - windows
+  - mac
+categories:
+  - document-management
+  - digital-citizenship
+developmentStatus: stable
+softwareType: library
+legal:
+  license: MIT
+maintenance:
+  type: internal
+  contacts:
+    - name: Islam Ayoub
+      email: info@utilvo.com
+localisation:
+  localisationReady: false
+  availableLanguages:
+    - en
+description:
+  en:
+    genericName: PDF/UA & Section 508 Accessibility Auditor
+    shortDescription: Zero-dependency ISO 32000-1, ISO 14289-1 (PDF/UA-1) & Section 508 PDF structure inspector.
+    longDescription: >
+      Client-side and server-side byte-buffer inspector auditing PDF documents against machine-testable
+      checkpoints of the Matterhorn Protocol 1.1, ISO 14289-1 (PDF/UA-1), and US Section 508 accessibility
+      rules including MarkInfo, StructTreeRoot, BCP-47 Lang tags, XMP pdfuaid metadata, and assistive permissions.
+    features:
+      - Matterhorn Protocol 1.1 machine-testable checkpoint audit
+      - ISO 14289-1 MarkInfo and StructTreeRoot verification
+      - ISO 32000-1 encryption bit 10 assistive extraction check
+      - Zero cloud upload byte-array inspection

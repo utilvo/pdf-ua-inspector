@@ -1,0 +1,28 @@
+{
+  "name": "pdf-ua-inspector",
+  "version": "1.0.0",
+  "description": "Zero-dependency ISO 32000-1, ISO 14289-1 (PDF/UA-1), Matterhorn Protocol, and US Section 508 PDF accessibility byte-stream inspector.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "scripts": {
+    "test": "node test/pdfua.test.mjs"
+  },
+  "homepage": "https://utilvo.com/pdf-tools",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/utilvo/pdf-ua-inspector.git"
+  },
+  "license": "MIT",
+  "author": "Islam Ayoub <info@utilvo.com>",
+  "keywords": [
+    "pdf-ua",
+    "iso-14289",
+    "iso-32000",
+    "section-508",
+    "matterhorn-protocol",
+    "accessibility",
+    "wcag",
+    "pdf"
+  ]
+}
