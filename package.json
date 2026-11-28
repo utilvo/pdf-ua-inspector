@@ -5,6 +5,19 @@
   "type": "module",
   "main": "./src/index.js",
   "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "files": [
+    "src/",
+    "data/",
+    "mod.ts",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "node test/pdfua.test.mjs"
   },
@@ -12,6 +25,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/utilvo/pdf-ua-inspector.git"
+  },
+  "bugs": {
+    "url": "https://github.com/utilvo/pdf-ua-inspector/issues"
   },
   "license": "MIT",
   "author": "Islam Ayoub <info@utilvo.com>",

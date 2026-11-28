@@ -1,0 +1,15 @@
+{
+  "name": "@utilvo/pdf-ua-inspector",
+  "version": "1.0.0",
+  "license": "MIT",
+  "exports": "./mod.ts",
+  "publish": {
+    "include": [
+      "mod.ts",
+      "src/index.js",
+      "src/index.d.ts",
+      "README.md",
+      "LICENSE"
+    ]
+  }
+}
