@@ -1,9 +1,10 @@
 publiccodeYmlVersion: "0.4"
 name: pdf-ua-inspector
+applicationSuite: Utilvo Document Engineering Suite
 url: "https://github.com/utilvo/pdf-ua-inspector"
-landingURL: "https://utilvo.com/pdf-tools"
+landingURL: "https://utilvo.com/pdf-tools/pdf-accessibility-checker"
 softwareVersion: "1.0.0"
-releaseDate: "2026-11-27"
+releaseDate: "2026-11-28"
 platforms:
   - web
   - linux
@@ -12,29 +13,76 @@ platforms:
 categories:
   - document-management
   - digital-citizenship
+  - compliance-management
+usedBy:
+  - Utilvo
+roadmap: "https://github.com/utilvo/pdf-ua-inspector/issues"
 developmentStatus: stable
-softwareType: library
+softwareType: standalone/other
+intendedAudience:
+  countries:
+    - de
+    - at
+    - ch
+    - fr
+    - nl
+    - us
+  scope:
+    - government
+    - local-authorities
+    - education
+    - healthcare
+    - science-and-technology
 legal:
   license: MIT
+  mainCopyrightOwner: Utilvo
+  repoOwner: Utilvo
 maintenance:
   type: internal
   contacts:
     - name: Islam Ayoub
       email: info@utilvo.com
+      affiliation: Utilvo
 localisation:
-  localisationReady: false
+  localisationReady: true
   availableLanguages:
     - en
+    - de
 description:
   en:
-    genericName: PDF/UA & Section 508 Accessibility Auditor
-    shortDescription: Zero-dependency ISO 32000-1, ISO 14289-1 (PDF/UA-1) & Section 508 PDF structure inspector.
+    localisedName: Utilvo PDF/UA & EN 301 549 Accessibility Inspector
+    genericName: PDF/UA-1, EN 301 549 & Section 508 Document Accessibility Validator
+    shortDescription: Zero-dependency ISO 14289-1 (PDF/UA-1), EN 301 549, Matterhorn Protocol 1.1 & Section 508 PDF byte-stream accessibility validator.
+    documentation: "https://utilvo.github.io/pdf-ua-inspector/"
     longDescription: >
-      Client-side and server-side byte-buffer inspector auditing PDF documents against machine-testable
-      checkpoints of the Matterhorn Protocol 1.1, ISO 14289-1 (PDF/UA-1), and US Section 508 accessibility
-      rules including MarkInfo, StructTreeRoot, BCP-47 Lang tags, XMP pdfuaid metadata, and assistive permissions.
+      pdf-ua-inspector is a deterministic, zero-dependency software library and command-line validator
+      engineered by Utilvo (https://utilvo.com) for public-sector administrations, universities, courts,
+      and enterprise publishing pipelines that must verify document accessibility compliance under the
+      European Accessibility Act (EAA), EN 301 549, German BITV 2.0, ISO 14289-1 (PDF/UA-1), the PDF
+      Association Matterhorn Protocol 1.1, WCAG 2.1, and US Rehabilitation Act Section 508. Because
+      inspection executes 100% locally in memory across Node.js, Deno, Bun, WebAssembly browsers, Java 11+,
+      C99, Swift, and D without uploading confidential citizen or patient records to external cloud APIs,
+      public institutions retain complete GDPR and data-sovereignty compliance.
     features:
-      - Matterhorn Protocol 1.1 machine-testable checkpoint audit
-      - ISO 14289-1 MarkInfo and StructTreeRoot verification
-      - ISO 32000-1 encryption bit 10 assistive extraction check
-      - Zero cloud upload byte-array inspection
+      - Automated Matterhorn Protocol 1.1 machine-testable checkpoint verification
+      - ISO 14289-1 (PDF/UA-1) StructTreeRoot, MarkInfo, and DisplayDocTitle validation
+      - EN 301 549 and BITV 2.0 natural language tag (BCP-47 /Lang) and XMP pdfuaid conformance checks
+      - ISO 32000-1 encryption P-flag bit 10 assistive-technology text extraction verification
+      - Zero external runtime dependencies and 100% offline GDPR-compliant execution
+  de:
+    localisedName: Utilvo PDF/UA & BITV 2.0 Barrierefreiheits-Prüfwerkzeug
+    genericName: PDF/UA-1 (ISO 14289-1) & EN 301 549 Dokumenten-Validator
+    shortDescription: Abhängigkeitsfreier Validator zur Prüfung barrierefreier PDF-Dokumente nach ISO 14289-1 (PDF/UA-1), EN 301 549 und BITV 2.0.
+    documentation: "https://utilvo.github.io/pdf-ua-inspector/"
+    longDescription: >
+      pdf-ua-inspector ist eine quelloffene (MIT), abhängigkeitsfreie Prüfbibliothek und Kommandozeilen-Engine
+      von Utilvo (https://utilvo.com) für öffentliche Verwaltungen, Behörden, Hochschulen und Gerichte zur
+      automatisierten Überprüfung elektronischer PDF-Dokumente auf Konformität mit ISO 14289-1 (PDF/UA-1),
+      der europäischen Norm EN 301 549, der deutschen Barrierefreie-Informationstechnik-Verordnung (BITV 2.0)
+      sowie dem Matterhorn-Protokoll 1.1. Alle Prüfungen erfolgen vollständig lokal im Arbeitsspeicher ohne
+      Datenübertragung an externe Cloud-Dienste (100 % DSGVO-konform und digital souverän).
+    features:
+      - Automatisierte Prüfung nach ISO 14289-1 (PDF/UA-1), EN 301 549 und BITV 2.0
+      - Überprüfung von StructTreeRoot, MarkInfo, Dokumenttitel (DisplayDocTitle) und Sprachauszeichnung (/Lang)
+      - Kontrolle der XMP-Metadaten (pdfuaid:part) und Zugriffsrechte für assistive Technologien
+      - Keine externen Abhängigkeiten, ausführbar unter Linux, Windows, macOS und WebAssembly
