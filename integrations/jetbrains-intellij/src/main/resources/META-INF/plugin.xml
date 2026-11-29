@@ -1,0 +1,79 @@
+<idea-plugin>
+    <id>com.utilvo.pdfua.inspector</id>
+    <name>PDF/UA Accessibility Inspector</name>
+    <version>1.0.0</version>
+    <vendor email="info@utilvo.com" url="https://utilvo.com">Utilvo</vendor>
+
+    <idea-version since-build="232"/>
+    <depends>com.intellij.modules.platform</depends>
+
+    <description><![CDATA[
+<p>
+  <strong>PDF/UA Accessibility Inspector</strong> performs deterministic, 100% offline structural preflight checks on
+  <code>.pdf</code> documents directly inside your IDE against <strong>ISO 14289-1 (PDF/UA-1)</strong>,
+  <strong>EN 301 549</strong> (European Accessibility Act), <strong>U.S. Section 508</strong>, and
+  <strong>WCAG 2.1 Level AA</strong> document requirements.
+</p>
+
+<h2>Why Use It Inside Your IDE?</h2>
+<p>
+  Web, backend, and documentation teams frequently bundle downloadable PDF invoices, whitepapers, manuals, and regulatory
+  disclosures inside repositories or generate PDFs in CI tests. Catching missing semantic tag trees, missing BCP-47
+  language tags, or blocked screen-reader permissions before committing prevents accessibility regressions early.
+</p>
+
+<h2>8 Automated Structural Preflight Checks</h2>
+<ul>
+  <li><strong>ISO 14289-1 &sect;7.1 &mdash; Logical Structure Tree (<code>/StructTreeRoot</code>):</strong> Verifies that assistive screen readers have a semantic heading, paragraph, list, and table hierarchy.</li>
+  <li><strong>ISO 14289-1 &sect;7.1 &mdash; Marked Content Flag (<code>/MarkInfo /Marked true</code>):</strong> Confirms content elements are separated from decorative page artifacts.</li>
+  <li><strong>ISO 14289-1 &sect;7.2 &amp; WCAG 3.1.1 &mdash; Primary Natural Language (<code>/Lang</code>):</strong> Detects valid BCP-47 language declarations (such as <code>en-US</code>, <code>de-DE</code>, <code>fr-FR</code>, <code>ar-EG</code>) for accurate TTS pronunciation.</li>
+  <li><strong>ISO 14289-1 &sect;7.1 &amp; WCAG 2.4.2 &mdash; Document Title Metadata (<code>dc:title</code> / <code>/Title</code>):</strong> Checks XMP and Info dictionaries (including compressed <code>/FlateDecode</code> object streams) for human-readable document titles.</li>
+  <li><strong>ISO 14289-1 &sect;7.1 &mdash; Window Title Preference (<code>/DisplayDocTitle true</code>):</strong> Ensures PDF viewers announce the document title rather than a raw filename.</li>
+  <li><strong>ISO 14289-1 &sect;5 &mdash; PDF/UA-1 XMP Conformance Claim (<code>pdfuaid:part=1</code>):</strong> Inspects XMP metadata streams for explicit PDF/UA-1 identification.</li>
+  <li><strong>EN 301 549 &sect;10.2.4.5 &mdash; Navigational Bookmarks (<code>/Outlines</code>):</strong> Verifies multi-page documents (&gt;4 pages) provide keyboard-accessible outline navigation.</li>
+  <li><strong>ISO 14289-1 &sect;7.16 &amp; &sect;7.18 &mdash; Assistive Permissions &amp; Form Tooltips (<code>/P</code> bit 10 &amp; <code>/TU</code>):</strong> Flags encryption dictionaries that block assistive text extraction and interactive AcroForm widgets lacking accessible tooltips.</li>
+</ul>
+
+<h2>How to Run an Audit</h2>
+<ul>
+  <li><strong>Project View Right-Click:</strong> Right-click any <code>.pdf</code> file in the Project tool window and choose <em>Inspect PDF/UA-1 Accessibility</em>.</li>
+  <li><strong>Tools Menu:</strong> Select <em>Tools &rarr; Inspect PDF/UA-1 Accessibility&hellip;</em> to audit any local PDF file on disk.</li>
+  <li><strong>Export Reports:</strong> Copy clean <strong>Markdown tables</strong> (ready for GitHub/GitLab Pull Request comments) or structured <strong>JSON reports</strong> with one click.</li>
+</ul>
+
+<h2>Privacy &amp; Open Source</h2>
+<p>
+  All PDF byte-stream and <code>FlateDecode</code> decompression checks execute <strong>100% locally in memory</strong> inside your IDE with zero telemetry and zero external file uploads.
+  Companion browser preflight and remediation documentation are available at
+  <a href="https://utilvo.com/pdf-tools/pdf-accessibility-checker">Utilvo PDF Accessibility Checker</a>, and the open-source MIT engine is hosted at
+  <a href="https://github.com/utilvo/pdf-ua-inspector">github.com/utilvo/pdf-ua-inspector</a>.
+</p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+<h3>1.0.0</h3>
+<ul>
+  <li>Initial release of PDF/UA Accessibility Inspector for IntelliJ Platform IDEs (2023.2+).</li>
+  <li>Added 8-point ISO 14289-1 (PDF/UA-1), EN 301 549, Section 508, and WCAG 2.1 structural preflight engine with bounded <code>FlateDecode</code> stream decompression.</li>
+  <li>Added Project View context-menu action (<em>Inspect PDF/UA-1 Accessibility</em>) for <code>.pdf</code> files and <em>Tools &rarr; Inspect PDF/UA-1 Accessibility&hellip;</em> file chooser action.</li>
+  <li>Added interactive Swing audit report dialog with one-click Markdown PR report and JSON clipboard export.</li>
+</ul>
+    ]]></change-notes>
+
+    <actions>
+        <action id="com.utilvo.pdfua.inspector.InspectPdfFileAction"
+                class="com.utilvo.pdfua.inspector.InspectPdfFileAction"
+                text="Inspect PDF/UA-1 Accessibility"
+                description="Audit selected PDF file against ISO 14289-1 (PDF/UA-1), EN 301 549, and WCAG 2.1 structural rules">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+
+        <action id="com.utilvo.pdfua.inspector.InspectArbitraryPdfAction"
+                class="com.utilvo.pdfua.inspector.InspectArbitraryPdfAction"
+                text="Inspect PDF/UA-1 Accessibility..."
+                description="Choose any PDF file on disk to run an offline ISO 14289-1 (PDF/UA-1) &amp; EN 301 549 preflight audit">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
