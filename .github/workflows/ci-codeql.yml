@@ -1,0 +1,49 @@
+# SPDX-FileCopyrightText: 2026 Utilvo (https://utilvo.com)
+# SPDX-License-Identifier: MIT
+
+name: CI & CodeQL Static Analysis
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
+jobs:
+  test-and-lint:
+    name: Multi-Language Tests & C99 Strict Static Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: JavaScript Syntax & Unit Tests
+        run: |
+          node --check src/index.js
+          npm test
+      - name: C99 Strict Compiler & cppcheck Static Analysis
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq cppcheck
+          cppcheck --enable=warning,style,performance,portability --error-exitcode=1 cli/pdf-ua-inspector.c
+          gcc -std=c99 -O2 -Wall -Wextra -Werror cli/pdf-ua-inspector.c -o pdf-ua-inspector
+          ./pdf-ua-inspector --version
+
+  codeql:
+    name: GitHub CodeQL Static Security Analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript, c-cpp
+      - name: Autobuild C99 CLI
+        run: gcc -std=c99 -O2 -Wall -Wextra cli/pdf-ua-inspector.c -o pdf-ua-inspector
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v3
