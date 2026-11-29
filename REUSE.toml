@@ -1,0 +1,16 @@
+version = 1
+SPDX-PackageName = "pdf-ua-inspector"
+SPDX-PackageSupplier = "Utilvo <info@utilvo.com>"
+SPDX-PackageDownloadLocation = "https://github.com/utilvo/pdf-ua-inspector"
+
+[[annotations]]
+path = "integrations/wordpress-preflight/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Utilvo (https://utilvo.com)"
+SPDX-License-Identifier = "GPL-2.0-or-later"
+
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Utilvo (https://utilvo.com)"
+SPDX-License-Identifier = "MIT"
