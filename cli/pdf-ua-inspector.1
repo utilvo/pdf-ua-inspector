@@ -1,0 +1,30 @@
+.\" SPDX-FileCopyrightText: 2026 Utilvo (https://utilvo.com)
+.\" SPDX-License-Identifier: MIT
+.TH PDF-UA-INSPECTOR 1 "November 2026" "pdf-ua-inspector 1.1.0" "User Commands"
+.SH NAME
+pdf-ua-inspector \- offline ISO 14289-1 (PDF/UA-1) and EN 301 549 PDF accessibility auditor
+.SH SYNOPSIS
+.B pdf-ua-inspector
+[\fB\-\-json\fR]
+[\fB\-\-version\fR]
+[\fB\-\-help\fR]
+.I file.pdf
+.SH DESCRIPTION
+.B pdf-ua-inspector
+performs deterministic, offline structural preflight checks on PDF files against ISO 14289-1 (PDF/UA-1), European Accessibility Act EN 301 549, US Section 508, and WCAG 2.1 Level AA criteria without uploading files to external servers.
+.SH OPTIONS
+.TP
+.BR \-j ", " \-\-json
+Emit structured JSON audit output suitable for CI/CD pipelines.
+.TP
+.BR \-v ", " \-\-version
+Print version information and exit.
+.TP
+.BR \-h ", " \-\-help
+Display usage help and exit.
+.SH EXIT STATUS
+Returns 0 when core mandatory PDF/UA-1 structural tags pass, 1 when compliance gaps are detected, and 2 on invalid CLI arguments or unreadable input.
+.SH AUTHOR
+Islam Ayoub <info@utilvo.com>
+.SH SEE ALSO
+https://utilvo.com/pdf-tools/pdf-accessibility-checker
