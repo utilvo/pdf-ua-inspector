@@ -1,0 +1,8 @@
+# SPDX-FileCopyrightText: 2026 Utilvo (https://utilvo.com)
+# SPDX-License-Identifier: MIT
+
+@PACKAGE_INIT@
+
+include("${CMAKE_CURRENT_LIST_DIR}/pdf-ua-inspectorTargets.cmake")
+
+check_required_components(pdf-ua-inspector)
